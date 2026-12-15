@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-522-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5221",
+  "ontologySha256": "dcaef1d4e2154fc734759b3d84c98e327708cbbbf73627a630175d583f364129",
+  "ontologyMetadataSha256": "8c5cd3f802f29c5970f8c71a9c8dc75103dafe5bb1e6d43bb6d7a0594514ac64",
+  "sdkTreeSha256": "98f857a064a1200b4b38af185b08e6b417f5521532bbc24ba511b090b765c4b1",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ffed5b1e9d9c00fe6ca21d709738b5ddb1f61f0045c4e15fde634344d6b09e9b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "fb7e145cab8de349cae7d707d9d869ca009141003143cd567e2e4b02f25f048b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "82f16f3603401cee6c2b9af37fcf23085760c396e61f87435158b468eeba2795"
+    },
+    {
+      "path": "sdk/ontology/actions/completeRoboticsInspection.ts",
+      "sha256": "4c02be922a4772d7088ebcda76692b49ba328e4c93be4259aeb91d0e0b21209f"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchRecoveryUnit.ts",
+      "sha256": "abf72546a0c2c02ebeade9eb60f9ec94b4dd00441c08848bec40125d7b564c5e"
+    },
+    {
+      "path": "sdk/ontology/actions/renewTerminalCertification.ts",
+      "sha256": "46e0144629e70b294a931e0d91de2083a0964ea65e45e92dbb9f7d2225f7d730"
+    },
+    {
+      "path": "sdk/ontology/actions/reportSafetyIncident.ts",
+      "sha256": "ca68c66e91bc5e971fb8fdcf4c042e3a67c3a646379fec98d59fed26ce60ed0f"
+    },
+    {
+      "path": "sdk/ontology/actions/settleCarrierBooking.ts",
+      "sha256": "0e9b266db0fb7d7bf21d78bac08380bac8121eaafd6e55f72c1887bd5ed270d1"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ff36fa701d2a2133ba78bfcc3be176180a0c8354e37a8d9e230a8a00c29c6d60"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "528070101e375a9368972ccbcd4660a422a0be1e0ce40152affb4777c380a03e"
+    },
+    {
+      "path": "sdk/ontology/objects/BusTerminal.ts",
+      "sha256": "44f02286baaf302b9d50433c68591b2be2c0db2108deab5c5d4ce9de8417d2dc"
+    },
+    {
+      "path": "sdk/ontology/objects/CarrierBooking.ts",
+      "sha256": "a1337d94112f99af921400737b76f625c97523b685363a4e2857253f77a681b0"
+    },
+    {
+      "path": "sdk/ontology/objects/RecoveryDispatch.ts",
+      "sha256": "43848425734fe3ca1134d2357b8ba4e9a60a5477ddf7d4d69fcefabdad3ddcce"
+    },
+    {
+      "path": "sdk/ontology/objects/RoboticsInspection.ts",
+      "sha256": "682b627c5927c1bad887dd3ebba045ecb0bd6060112d2753e41e990cd9983d19"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyIncident.ts",
+      "sha256": "8a2f6e2b6d63f0fef399056ab7ef0ba4f5654a4017ed1151ce7d02eedd4d3e4b"
+    },
+    {
+      "path": "sdk/ontology/objects/TollRoadSegment.ts",
+      "sha256": "9fb35f4c70018d72b97798bc43d045f330dad12846fa2bc2558393cf9c8aa607"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
