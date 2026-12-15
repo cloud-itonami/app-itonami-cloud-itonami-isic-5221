@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5221
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.landtransportsupportops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5221")
+  (:iri-base "https://itonami.cloud/ns/land-transport-support-ops#")
+
+  (class :land-transport-support-ops/TollRoadSegment
+    (:extends [:kotoba/Resource])
+    (:implements [:land-transport-support-ops/DomainGovernedArtifact])
+    (:primary-key :land-transport-support-ops/entityId)
+    (:required [:land-transport-support-ops/entityId :land-transport-support-ops/segmentCode :land-transport-support-ops/lengthKm :land-transport-support-ops/speedLimitKph :land-transport-support-ops/isGantryEquipped :land-transport-support-ops/lastInspectionAt])
+    (:invariant "A TollRoadSegment may only be placed under active management when its safety-scope certification is current and no unresolved Severity-5 inc")
+    (:meaning "governor"))
+
+  (class :land-transport-support-ops/BusTerminal
+    (:extends [:kotoba/Resource])
+    (:implements [:land-transport-support-ops/DomainGovernedArtifact])
+    (:primary-key :land-transport-support-ops/entityId)
+    (:required [:land-transport-support-ops/entityId :land-transport-support-ops/terminalCode :land-transport-support-ops/bayCount :land-transport-support-ops/dailyCapacity :land-transport-support-ops/safetyCertExpiry :land-transport-support-ops/isActive])
+    (:invariant "A RecoveryDispatch may only be created when the fleet has available units and the originating incident severity is within the dispatch autho")
+    (:meaning "precondition"))
+
+  (class :land-transport-support-ops/RecoveryDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:land-transport-support-ops/DomainGovernedArtifact])
+    (:primary-key :land-transport-support-ops/entityId)
+    (:required [:land-transport-support-ops/entityId :land-transport-support-ops/dispatchCode :land-transport-support-ops/incidentId :land-transport-support-ops/vehiclePlate :land-transport-support-ops/estimatedEtaMin :land-transport-support-ops/dispatchedAt])
+    (:invariant "A CarrierBooking cannot be settled until all linked RecoveryDispatches are marked complete and the reconciled amount matches the sum of serv")
+    (:meaning "validation"))
+
+  (class :land-transport-support-ops/CarrierBooking
+    (:extends [:kotoba/Resource])
+    (:implements [:land-transport-support-ops/DomainGovernedArtifact])
+    (:primary-key :land-transport-support-ops/entityId)
+    (:required [:land-transport-support-ops/entityId :land-transport-support-ops/bookingRef :land-transport-support-ops/carrierName :land-transport-support-ops/serviceType :land-transport-support-ops/reconciledAmount :land-transport-support-ops/settledAt])
+    (:invariant "A BusTerminal transitions from Active to Suspended when safetyCertExpiry is past; only a valid renewal action can restore Active status.")
+    (:meaning "state-machine"))
+
+  (class :land-transport-support-ops/SafetyIncident
+    (:extends [:kotoba/Resource])
+    (:implements [:land-transport-support-ops/DomainGovernedArtifact])
+    (:primary-key :land-transport-support-ops/entityId)
+    (:required [:land-transport-support-ops/entityId :land-transport-support-ops/incidentCode :land-transport-support-ops/severityLevel :land-transport-support-ops/reportedAt :land-transport-support-ops/isResolved :land-transport-support-ops/affectedLanes])
+    (:invariant "Every RoboticsInspection must be immutable once completedAt is set; corrections require a new inspection record linked to the original.")
+    (:meaning "audit"))
+
+  (class :land-transport-support-ops/RoboticsInspection
+    (:extends [:kotoba/Resource])
+    (:implements [:land-transport-support-ops/DomainGovernedArtifact])
+    (:primary-key :land-transport-support-ops/entityId)
+    (:required [:land-transport-support-ops/entityId :land-transport-support-ops/inspectionId :land-transport-support-ops/robotUnitId :land-transport-support-ops/defectCount :land-transport-support-ops/completedAt :land-transport-support-ops/passRate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An automated lane, toll-gantry, or terminal inspection performed by robotic units."))
+
+  (relation :land-transport-support-ops/segmentHasIncident
+    (:from :land-transport-support-ops/TollRoadSegment)
+    (:to :land-transport-support-ops/SafetyIncident)
+    (:foreign-key :land-transport-support-ops/entityId))
+
+  (relation :land-transport-support-ops/terminalHostsBooking
+    (:from :land-transport-support-ops/BusTerminal)
+    (:to :land-transport-support-ops/CarrierBooking)
+    (:foreign-key :land-transport-support-ops/entityId))
+
+  (relation :land-transport-support-ops/incidentTriggersDispatch
+    (:from :land-transport-support-ops/SafetyIncident)
+    (:to :land-transport-support-ops/RecoveryDispatch)
+    (:foreign-key :land-transport-support-ops/entityId))
+
+  (relation :land-transport-support-ops/segmentInspectedBy
+    (:from :land-transport-support-ops/TollRoadSegment)
+    (:to :land-transport-support-ops/RoboticsInspection)
+    (:foreign-key :land-transport-support-ops/entityId))
+
+  (relation :land-transport-support-ops/bookingCoversRecovery
+    (:from :land-transport-support-ops/CarrierBooking)
+    (:to :land-transport-support-ops/RecoveryDispatch)
+    (:foreign-key :land-transport-support-ops/entityId))
+
+  (action :land-transport-support-ops/report-safety-incident
+    (:target :land-transport-support-ops/SafetyIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new safety incident record from the BPMN report-incident process, assigning severity via the DMN decision table."))
+
+  (action :land-transport-support-ops/dispatch-recovery-unit
+    (:target :land-transport-support-ops/RecoveryDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a vehicle-recovery dispatch order linked to an open safety incident, validating recovery-capacity preconditions."))
+
+  (action :land-transport-support-ops/complete-robotics-inspection
+    (:target :land-transport-support-ops/RoboticsInspection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize a robotics inspection run, recording defect counts and pass rate against the inspected segment."))
+
+  (action :land-transport-support-ops/settle-carrier-booking
+    (:target :land-transport-support-ops/CarrierBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a carrier booking as financially settled, recording the reconciled amount and settlement timestamp."))
+
+  (action :land-transport-support-ops/renew-terminal-certification
+    (:target :land-transport-support-ops/BusTerminal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the safety certification expiry date for a bus terminal following a successful audit."))
+
+)
