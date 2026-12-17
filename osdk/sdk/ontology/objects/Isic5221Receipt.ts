@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BusTerminal } from './BusTerminal.js';
-import type { RecoveryDispatch } from './RecoveryDispatch.js';
+import type { Isic5221SchemeEntry } from './Isic5221SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CarrierBooking {
+export namespace Isic5221Receipt {
   export type PropertyKeys =
-    | 'bookingRef'
-    | 'carrierName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'reconciledAmount'
-    | 'serviceType'
-    | 'settledAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly hostTerminal: $SingleLinkAccessor<BusTerminal>;
-    readonly recoveryOrders: RecoveryDispatch.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5221SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingRef'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingRef: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CarrierName'
-     */
-    readonly carrierName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace CarrierBooking {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +70,39 @@ export namespace CarrierBooking {
     /**
      *   property status: active
      *
-     *   display name: 'ReconciledAmount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reconciledAmount: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceType'
+     *   display name: 'ReceiptId'
      */
-    readonly serviceType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SettledAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly settledAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace CarrierBooking {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CarrierBooking, CarrierBooking.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5221Receipt, Isic5221Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CarrierBooking.Props = keyof CarrierBooking.Props,
-  > = $Osdk.Instance<CarrierBooking, OPTIONS, K>;
+    K extends keyof Isic5221Receipt.Props = keyof Isic5221Receipt.Props,
+  > = $Osdk.Instance<Isic5221Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CarrierBooking.Props = keyof CarrierBooking.Props,
+    K extends keyof Isic5221Receipt.Props = keyof Isic5221Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CarrierBooking extends $ObjectTypeDefinition {
+export interface Isic5221Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CarrierBooking';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5221Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CarrierBooking.ObjectSet;
-    props: CarrierBooking.Props;
-    linksType: CarrierBooking.Links;
-    strictProps: CarrierBooking.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CarrierBooking';
-    description: 'A multi-carrier booking or reconciliation record for transport services rendered on behalf of carriers.';
-    displayName: 'Carrier Booking';
+    objectSet: Isic5221Receipt.ObjectSet;
+    props: Isic5221Receipt.Props;
+    linksType: Isic5221Receipt.Links;
+    strictProps: Isic5221Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5221Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5221.';
+    displayName: 'ISIC-5221 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface CarrierBooking extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostTerminal: $ObjectMetadata.Link<BusTerminal, false>;
-      recoveryOrders: $ObjectMetadata.Link<RecoveryDispatch, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic5221SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookingRef'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingRef: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CarrierName'
-       */
-      carrierName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface CarrierBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +205,39 @@ export interface CarrierBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReconciledAmount'
+       *   display name: 'OntologyVerificationState'
        */
-      reconciledAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceType'
+       *   display name: 'ReceiptId'
        */
-      serviceType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettledAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      settledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface CarrierBooking extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CarrierBooking';
+    rid: 'ri.Isic5221Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CarrierBooking = {
+export const Isic5221Receipt = {
   type: 'object',
-  apiName: 'CarrierBooking',
+  apiName: 'Isic5221Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CarrierBooking',
+    rid: 'ri.Isic5221Receipt',
   },
-} satisfies CarrierBooking & { internalDoNotUseMetadata: { rid: string } } as CarrierBooking;
+} satisfies Isic5221Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5221Receipt;

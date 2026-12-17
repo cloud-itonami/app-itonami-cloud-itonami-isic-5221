@@ -1,6 +1,6 @@
-export { BusTerminal } from './objects/BusTerminal.js';
-export { CarrierBooking } from './objects/CarrierBooking.js';
-export { RecoveryDispatch } from './objects/RecoveryDispatch.js';
-export { RoboticsInspection } from './objects/RoboticsInspection.js';
-export { SafetyIncident } from './objects/SafetyIncident.js';
-export { TollRoadSegment } from './objects/TollRoadSegment.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic5221ConceptNode } from './objects/Isic5221ConceptNode.js';
+export { Isic5221CrosswalkEdge } from './objects/Isic5221CrosswalkEdge.js';
+export { Isic5221Receipt } from './objects/Isic5221Receipt.js';
+export { Isic5221SchemeEntry } from './objects/Isic5221SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
