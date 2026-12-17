@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SafetyIncident } from './SafetyIncident.js';
-import type { RoboticsInspection } from './RoboticsInspection.js';
+import type { Isic5221ConceptNode } from './Isic5221ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TollRoadSegment {
+export namespace Isic5221CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isGantryEquipped'
-    | 'lastInspectionAt'
-    | 'lengthKm'
-    | 'segmentCode'
-    | 'speedLimitKph'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly incidents: SafetyIncident.ObjectSet;
-    readonly inspections: RoboticsInspection.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5221ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace TollRoadSegment {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace TollRoadSegment {
     /**
      *   property status: active
      *
-     *   display name: 'IsGantryEquipped'
+     *   display name: 'MappingRelation'
      */
-    readonly isGantryEquipped: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspectionAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LengthKm'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lengthKm: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SegmentCode'
+     *   display name: 'TargetConceptCode'
      */
-    readonly segmentCode: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpeedLimitKph'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly speedLimitKph: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace TollRoadSegment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TollRoadSegment, TollRoadSegment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5221CrosswalkEdge, Isic5221CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TollRoadSegment.Props = keyof TollRoadSegment.Props,
-  > = $Osdk.Instance<TollRoadSegment, OPTIONS, K>;
+    K extends keyof Isic5221CrosswalkEdge.Props = keyof Isic5221CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5221CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TollRoadSegment.Props = keyof TollRoadSegment.Props,
+    K extends keyof Isic5221CrosswalkEdge.Props = keyof Isic5221CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TollRoadSegment extends $ObjectTypeDefinition {
+export interface Isic5221CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TollRoadSegment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5221CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TollRoadSegment.ObjectSet;
-    props: TollRoadSegment.Props;
-    linksType: TollRoadSegment.Links;
-    strictProps: TollRoadSegment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TollRoadSegment';
-    description: "A managed stretch of highway or toll road under the operator's safety-scope authority.";
-    displayName: 'Toll Road Segment';
+    objectSet: Isic5221CrosswalkEdge.ObjectSet;
+    props: Isic5221CrosswalkEdge.Props;
+    linksType: Isic5221CrosswalkEdge.Links;
+    strictProps: Isic5221CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5221CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5221 concepts to external registries.';
+    displayName: 'ISIC-5221 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface TollRoadSegment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      incidents: $ObjectMetadata.Link<SafetyIncident, true>;
-      inspections: $ObjectMetadata.Link<RoboticsInspection, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic5221ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface TollRoadSegment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface TollRoadSegment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGantryEquipped'
+       *   display name: 'MappingRelation'
        */
-      isGantryEquipped: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspectionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LengthKm'
+       *   display name: 'RepositoryAnchorId'
        */
-      lengthKm: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SegmentCode'
+       *   display name: 'TargetConceptCode'
        */
-      segmentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpeedLimitKph'
+       *   display name: 'TargetSchemeCode'
        */
-      speedLimitKph: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface TollRoadSegment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TollRoadSegment';
+    rid: 'ri.Isic5221CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TollRoadSegment = {
+export const Isic5221CrosswalkEdge = {
   type: 'object',
-  apiName: 'TollRoadSegment',
+  apiName: 'Isic5221CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TollRoadSegment',
+    rid: 'ri.Isic5221CrosswalkEdge',
   },
-} satisfies TollRoadSegment & { internalDoNotUseMetadata: { rid: string } } as TollRoadSegment;
+} satisfies Isic5221CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5221CrosswalkEdge;
